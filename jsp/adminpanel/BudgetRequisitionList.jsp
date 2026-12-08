@@ -47,6 +47,11 @@ function requisitionNavigation(code){
     document.RequisitionList.NAV.value = code;
     document.RequisitionList.submit();
 }
+function deleteRequisition(requisitionId){
+    if(confirm("Delete this pending requisition?")){
+        window.location.href = "<%=strPath%>DeleteBudgetRequisition.do?id=" + encodeURIComponent(requisitionId);
+    }
+}
 <% if(printMode){ %>
 window.onload = function(){ window.print(); };
 <% } %>
@@ -94,6 +99,7 @@ window.onload = function(){ window.print(); };
                             <td>
                                 <% if(!printMode && "Pending".equals(String.valueOf(row.get("strStatus")))){ %>
                                 <a href="<%=strPath%>showBudgetRequisition.do?opr=2&amp;id=<%=escapeHtml(row.get("RequisitionId"))%>">Edit</a>
+                                &nbsp;<a href="#" onclick="deleteRequisition('<%=escapeHtml(row.get("RequisitionId"))%>'); return false;">Delete</a>
                                 <% } %>
                             </td>
                         </tr>

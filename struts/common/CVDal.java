@@ -211,6 +211,7 @@ public class CVDal
 		ALLSQL.put("insertintobudgetallocation","insert into budgetalloc values('?','?','?','?','?',?,'?',?,'?','?',0.0,0.0)");
 		ALLSQL.put("insertintobudgetrequisition","insert into budgetrequisition (HeadId,Dt,dblRequestedAmount,dblApprovedAmount,strRemark,strStatus,strInsBy,strInsOn,strUptdBy,strUptdOn,strDepartmentId) values('?','?','?',0.00,'?','Pending','?','?',NULL,NULL,'?')");
 		ALLSQL.put("openBudgetRequisitionWithId","SELECT br.*, bh.strName AS budget_head_name, d.strDepartmentNm AS department_name FROM budgetrequisition br LEFT JOIN budgethead bh ON br.HeadId=bh.HeadId LEFT JOIN departments d ON br.strDepartmentId=d.strDepartmentId WHERE br.RequisitionId='?' AND br.strStatus='Pending'");
+		ALLSQL.put("deleteBudgetRequisition","DELETE FROM budgetrequisition WHERE RequisitionId='?' AND strStatus='Pending'");
 		ALLSQL.put("updateBudgetRequisition","UPDATE budgetrequisition SET HeadId='?', Dt='?', dblRequestedAmount='?', strRemark='?', strUptdBy='?', strUptdOn='?', strDepartmentId='?' WHERE RequisitionId='?' AND strStatus='Pending'");
 		ALLSQL.put("budgetRequisitionCountAll","SELECT COUNT(*) AS total_rows FROM budgetrequisition");
 		ALLSQL.put("budgetRequisitionCountDept","SELECT COUNT(*) AS total_rows FROM budgetrequisition WHERE strDepartmentId='?'");

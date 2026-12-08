@@ -291,6 +291,10 @@
 			<forward name="success" path="/BudgetRequisitionList.do"/>
 			<forward name="failure" path="/jsp/error.jsp"/>
 		</action>
+		<action path="/DeleteBudgetRequisition" type="struts.adminpanel.DeleteBudgetRequisitionHandler" name="ListForm" scope="request" validate="false">
+			<forward name="success" path="/BudgetRequisitionList.do"/>
+			<forward name="failure" path="/jsp/error.jsp"/>
+		</action>
 		
 
 		<action path="/RptParam" type="struts.adminpanel.reportParamHandler" name="ListForm" scope="request" validate="false">
