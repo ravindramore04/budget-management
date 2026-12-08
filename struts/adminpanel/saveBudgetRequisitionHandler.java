@@ -10,6 +10,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import login.SessionUtils;
+
 import java.util.HashMap;
 import java.util.Vector;
 
@@ -45,6 +47,7 @@ public class saveBudgetRequisitionHandler extends Action
             String requestedAmount = (String)daf.get("txtAmount");
             String remark = (String)daf.get("txtRemark");
             String departmentId = (String)daf.get("strDepartmentId");
+            String requisitionId = (String)daf.get("txtId");
 
             if(headId == null || headId.length() == 0 || "0".equals(headId)){
                 throw new IllegalArgumentException("Budget head is required");
@@ -62,24 +65,59 @@ public class saveBudgetRequisitionHandler extends Action
 
             CommonLogic commonLogic = new CommonLogic();
             String today = commonLogic.getToday();
-            Vector values = new Vector();
-            values.addElement(headId);
-            values.addElement(requestDate);
-            values.addElement(requestedAmount);
-            values.addElement(remark == null ? "" : remark);
-            values.addElement(userId);
-            values.addElement(today);
-            values.addElement(departmentId);
-
             CVDal cvdal = new CVDal(dbName);
-            cvdal.setSQL("insertintobudgetrequisition", values);
-            int insertedRows = cvdal.executeUpdate();
-            if(insertedRows != 1){
-                throw new IllegalStateException("Budget requisition was not saved");
+            int affectedRows;
+
+            if(requisitionId == null || requisitionId.length() == 0){
+                Vector values = new Vector();
+                values.addElement(headId);
+                values.addElement(requestDate);
+                values.addElement(requestedAmount);
+                values.addElement(remark == null ? "" : remark);
+                values.addElement(userId);
+                values.addElement(today);
+                values.addElement(departmentId);
+
+                cvdal.setSQL("insertintobudgetrequisition", values);
+                affectedRows = cvdal.executeUpdate();
+                if(affectedRows != 1){
+                    throw new IllegalStateException("Budget requisition was not saved");
+                }
+                session.setAttribute("requisitionSaved", "Budget requisition saved successfully.");
+            }else{
+                if(!SessionUtils.isAccountUser(session)){
+                    Vector ownership = new Vector();
+                    ownership.addElement(requisitionId);
+                    cvdal.setSQL("openBudgetRequisitionWithId", ownership);
+                    Vector requisitions = (Vector)cvdal.executeQuery();
+                    if(requisitions == null || requisitions.size() == 0){
+                        throw new IllegalArgumentException("Requisition is not editable or does not exist");
+                    }
+                    HashMap requisition = (HashMap)requisitions.elementAt(0);
+                    if(!SessionUtils.getDepartmentId(session).equals(requisition.get("strDepartmentId"))){
+                        throw new IllegalArgumentException("Requisition belongs to another department");
+                    }
+                }
+
+                Vector values = new Vector();
+                values.addElement(headId);
+                values.addElement(requestDate);
+                values.addElement(requestedAmount);
+                values.addElement(remark == null ? "" : remark);
+                values.addElement(userId);
+                values.addElement(today);
+                values.addElement(departmentId);
+                values.addElement(requisitionId);
+
+                cvdal.setSQL("updateBudgetRequisition", values);
+                affectedRows = cvdal.executeUpdate();
+                if(affectedRows != 1){
+                    throw new IllegalStateException("Budget requisition was not updated");
+                }
+                session.setAttribute("requisitionSaved", "Budget requisition updated successfully.");
             }
 
             session.setAttribute("itr", "0");
-            session.setAttribute("requisitionSaved", "Budget requisition saved successfully.");
             return mapping.findForward(Success);
         }catch(Exception e){
             e.printStackTrace();

@@ -56,11 +56,11 @@ window.onload = function(){ window.print(); };
     <input type="hidden" name="current_page" value="<%=currentPage%>">
     <td width="80%" valign="top" align="center">
         <table width="100%" border="0" cellspacing="1" cellpadding="1" align="center">
-            <tr><td colspan="6" class="titles" align="left">Budget Requisition Report</td></tr>
+            <tr><td colspan="8" class="titles" align="left">Budget Requisition Report</td></tr>
             <% if(savedMessage != null){ %>
-            <tr><td colspan="6" class="link"><%=escapeHtml(savedMessage)%></td></tr>
+            <tr><td colspan="8" class="link"><%=escapeHtml(savedMessage)%></td></tr>
             <% } %>
-            <tr><td colspan="6" class="link">
+            <tr><td colspan="8" class="link">
                 <span>Total requisitions: <%=totalRows%></span>
                 <div class="requisition-actions">
                     <a href="<%=strPath%>BudgetRequisitionList.do?export=csv">Download CSV</a>
@@ -69,12 +69,12 @@ window.onload = function(){ window.print(); };
                 </div>
             </td></tr>
             <tr>
-                <td colspan="6">
+                <td colspan="8">
                     <table class="requisition-report">
                         <thead><tr>
                             <th>Sr. No.</th><th>Requisition Date</th><th>Budget Head</th>
                             <th>Requested Amount</th>
-                            <th>Remark</th><th>Department</th>
+                            <th>Status</th><th>Remark</th><th>Department</th><th>Action</th>
                         </tr></thead>
                         <tbody>
                         <%
@@ -88,26 +88,32 @@ window.onload = function(){ window.print(); };
                             <td><%=escapeHtml(row.get("Dt"))%></td>
                             <td><%=escapeHtml(row.get("budget_head_name"))%></td>
                             <td align="right"><%=escapeHtml(row.get("dblRequestedAmount"))%></td>
+                            <td><%=escapeHtml(row.get("strStatus"))%></td>
                             <td><%=escapeHtml(row.get("strRemark"))%></td>
                             <td><%=escapeHtml(row.get("department_name"))%></td>
+                            <td>
+                                <% if(!printMode && "Pending".equals(String.valueOf(row.get("strStatus")))){ %>
+                                <a href="<%=strPath%>showBudgetRequisition.do?opr=2&amp;id=<%=escapeHtml(row.get("RequisitionId"))%>">Edit</a>
+                                <% } %>
+                            </td>
                         </tr>
                         <%
                                     }
                                 }
                             }else{
                         %>
-                        <tr><td colspan="6" class="requisition-empty">No requisitions found.</td></tr>
+                        <tr><td colspan="8" class="requisition-empty">No requisitions found.</td></tr>
                         <% } %>
                         <tr class="requisition-total">
                             <td colspan="3">Total Amount</td>
                             <td align="right"><%=escapeHtml(totalAmount)%></td>
-                            <td colspan="2"></td>
+                            <td colspan="5"></td>
                         </tr>
                         </tbody>
                     </table>
                 </td>
             </tr>
-            <tr class="requisition-pagination"><td colspan="6" align="center">
+            <tr class="requisition-pagination"><td colspan="8" align="center">
                 <% if(currentPage > 1){ %>
                     <input type="button" value="First" onclick="requisitionNavigation('1')">
                     <input type="button" value="Previous" onclick="requisitionNavigation('3')">

@@ -42,7 +42,7 @@ public class showBudgetRequisitionHandler extends Action
                 cvdal.setSQL("openAllHead", values);
             }else{
                 values.addElement(SessionUtils.getDepartmentId(session));
-                cvdal.setSQL("openAllHead", values); //openAllHeadDept
+                cvdal.setSQL("openAllHeadDept", values);
             }
 
             Vector heads = (Vector)cvdal.executeQuery();
@@ -61,7 +61,28 @@ public class showBudgetRequisitionHandler extends Action
                 }
             }
 
-            request.setAttribute("data", new HashMap());
+            DynaActionForm daf = (DynaActionForm)form;
+            String requisitionId = daf == null ? "0" : (String)daf.get("id");
+            String operation = daf == null ? "1" : (String)daf.get("opr");
+            HashMap requisitionData = new HashMap();
+
+            if("2".equals(operation) && requisitionId != null && requisitionId.length() > 0){
+                values.clear();
+                values.addElement(requisitionId);
+                cvdal.setSQL("openBudgetRequisitionWithId", values);
+                Vector requisitions = (Vector)cvdal.executeQuery();
+                if(requisitions != null && requisitions.size() > 0){
+                    requisitionData = (HashMap)requisitions.elementAt(0);
+                    if(!SessionUtils.isAccountUser(session)
+                            && !SessionUtils.getDepartmentId(session).equals(requisitionData.get("strDepartmentId"))){
+                        throw new IllegalArgumentException("Requisition belongs to another department");
+                    }
+                }else{
+                    throw new IllegalArgumentException("Requisition is not editable or does not exist");
+                }
+            }
+
+            request.setAttribute("data", requisitionData);
             request.setAttribute("head", hmHead);
             request.setAttribute("ghead", hmDepartment);
             request.setAttribute("deptId", SessionUtils.getDepartmentId(session));

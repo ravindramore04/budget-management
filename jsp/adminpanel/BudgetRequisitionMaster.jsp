@@ -16,7 +16,10 @@
 	HashMap hmGroup=(HashMap)request.getAttribute("ghead");
 	//out.print(hmGroup);
 	if(hmData!=null && hmData.size()>0){
-		strId = (String)hmData.get("AllocId");
+		strId = (String)hmData.get("RequisitionId");
+		if(strId == null){
+			strId = (String)hmData.get("AllocId");
+		}
 		strHeadId = (String)hmData.get("HeadId");
 		strDate = (String)hmData.get("Dt");
 //		String dd_mm_yyyy = strDate.substring(8,10)+"-"+strDate.substring(5,7)+"-"+strDate.substring(0,4);
@@ -25,7 +28,10 @@
 		strYY =strDate.substring(0,4);	
 		
 //		alert(dd_mm_yyyy);
-		strAmount = (String)hmData.get("dblAmount");
+		strAmount = (String)hmData.get("dblRequestedAmount");
+		if(strAmount == null){
+			strAmount = (String)hmData.get("dblAmount");
+		}
 		strRemark = (String)hmData.get("strRemark");
 		bgNm=(String)hmData.get("strDepartmentId");
 	}
@@ -205,7 +211,7 @@
 		<tr> <td width="30%"></td>
 			<td colspan=3 align="left">
 			
-				<input name="btnSub" type="Button" value="Submit Requisition" class="PPRSbmtBtn" onClick="formSubmit()">
+				<input name="btnSub" type="Button" value="<%=strId!=null && strId.length()>0?"Update Requisition":"Submit Requisition"%>" class="PPRSbmtBtn" onClick="formSubmit()">
 					&nbsp;<input name="btnSub" type="Reset" value=" Reset " class="PPRSbmtBtn">
 			</td>
 			
