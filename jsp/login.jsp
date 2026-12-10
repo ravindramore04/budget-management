@@ -53,6 +53,25 @@
 
 <link href="<%=strPath+"html/ndgold.css"%>" rel="stylesheet" type="text/css">
 <link href="<%=strPath+"html/css/link.css"%>" rel="stylesheet" type="text/css">
+<style>
+	.concept-by {
+		position: fixed;
+		left: 24px;
+		bottom: 24px;
+		z-index: 1000;
+		color: #000;
+		background: rgba(255, 255, 255, 0.92);
+		border: 1px solid #555;
+		padding: 12px 18px;
+		font-family: "Bookman Old Style", serif;
+		font-size: 20px;
+		font-weight: bold;
+		line-height: 1.2;
+	}
+	@media print {
+		.concept-by { display: none; }
+	}
+</style>
 </head>
 <body >
 <form name="login"  method="post"  action="<%=strPath+"ValidatedLogin.do"%>">
@@ -146,5 +165,6 @@
 </td></tr>
 </table>
 </form>
+<div class="concept-by">Concept By : Mr. Rohinkar Sir</div>
 </body>
 </html>

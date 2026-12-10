@@ -36,10 +36,42 @@
     .requisition-actions { margin: 12px 0; }
     .requisition-actions a, .requisition-actions button, .requisition-actions input { margin-right: 8px; }
     .requisition-empty { text-align: center; padding: 18px; }
+    .requisition-print-header { display: none; }
     @media print {
+        @page { size: A4 portrait; margin: 8mm; }
+        html, body {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+        }
+        #t1 {
+            overflow: visible !important;
+            height: auto !important;
+            max-height: none !important;
+        }
+        #t1 table[height="100%"] {
+            height: auto !important;
+        }
+        body > table[bgcolor="#E6F3FF"] {
+            display: none !important;
+        }
+        .requisition-print-header {
+            display: block;
+            text-align: center;
+            margin: 0 0 10px 0;
+        }
+        .requisition-print-header .college-name {
+            font-size: 17px;
+            font-weight: bold;
+        }
+        .requisition-print-header .college-address {
+            font-size: 13px;
+            font-weight: bold;
+        }
         .requisition-actions, .requisition-pagination, .innertitle { display: none !important; }
         .requisition-report { font-size: 10px; }
         .requisition-report th, .requisition-report td { padding: 3px; }
+        .requisition-report tr { page-break-inside: avoid; break-inside: avoid; }
     }
 </style>
 <script>
@@ -53,13 +85,21 @@ function deleteRequisition(requisitionId){
     }
 }
 <% if(printMode){ %>
-window.onload = function(){ window.print(); };
+window.onload = function(){
+    setTimeout(function(){ window.print(); }, 100);
+};
 <% } %>
 </script>
 <form name="RequisitionList" method="post" action="<%=strPath%>BudgetRequisitionList.do">
     <input type="hidden" name="NAV" value="">
     <input type="hidden" name="current_page" value="<%=currentPage%>">
     <td width="80%" valign="top" align="center">
+        <% if(printMode){ %>
+        <div class="requisition-print-header">
+            <div class="college-name">MIT ARTS,COMMERCE &amp; SCIENCE COLLEGE</div>
+            <div class="college-address">ALANDI(D), PUNE , Finance Year : 2027-2028</div>
+        </div>
+        <% } %>
         <table width="100%" border="0" cellspacing="1" cellpadding="1" align="center">
             <tr><td colspan="8" class="titles" align="left">Budget Requisition Report</td></tr>
             <% if(savedMessage != null){ %>
@@ -79,7 +119,8 @@ window.onload = function(){ window.print(); };
                         <thead><tr>
                             <th>Sr. No.</th><th>Requisition Date</th><th>Budget Head</th>
                             <th>Requested Amount</th>
-                            <th>Status</th><th>Remark</th><th>Department</th><th>Action</th>
+                            <th>Status</th><th>Remark</th><th>Department</th>
+                            <% if(!printMode){ %><th>Action</th><% } %>
                         </tr></thead>
                         <tbody>
                         <%
@@ -96,12 +137,14 @@ window.onload = function(){ window.print(); };
                             <td><%=escapeHtml(row.get("strStatus"))%></td>
                             <td><%=escapeHtml(row.get("strRemark"))%></td>
                             <td><%=escapeHtml(row.get("department_name"))%></td>
+                            <% if(!printMode){ %>
                             <td>
-                                <% if(!printMode && "Pending".equals(String.valueOf(row.get("strStatus")))){ %>
+                                <% if("Pending".equals(String.valueOf(row.get("strStatus")))){ %>
                                 <a href="<%=strPath%>showBudgetRequisition.do?opr=2&amp;id=<%=escapeHtml(row.get("RequisitionId"))%>">Edit</a>
                                 &nbsp;<a href="#" onclick="deleteRequisition('<%=escapeHtml(row.get("RequisitionId"))%>'); return false;">Delete</a>
                                 <% } %>
                             </td>
+                            <% } %>
                         </tr>
                         <%
                                     }
