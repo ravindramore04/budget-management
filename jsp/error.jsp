@@ -1,3 +1,7 @@
+<%
+String strPath = "/budget-management/";
+pageContext.setAttribute("strPath", strPath);
+%>
 <%@ include file="/jsp/include/header.jsp" %>
 <%
 HashMap hmErr=(HashMap)request.getAttribute("err");

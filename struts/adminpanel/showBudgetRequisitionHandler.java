@@ -38,12 +38,7 @@ public class showBudgetRequisitionHandler extends Action
             HashMap hmHead = new HashMap();
             HashMap hmDepartment = new HashMap();
 
-            if(SessionUtils.isAccountUser(session)){
-                cvdal.setSQL("openAllHead", values);
-            }else{
-                values.addElement(SessionUtils.getDepartmentId(session));
-                cvdal.setSQL("openAllHeadDept", values);
-            }
+            cvdal.setSQL("openAllHead", values);
 
             Vector heads = (Vector)cvdal.executeQuery();
             if(heads != null){

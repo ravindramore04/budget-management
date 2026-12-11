@@ -5,6 +5,21 @@
 	<session-config>
 	    <session-timeout>60</session-timeout>
 	</session-config>
+
+	<filter>
+		<filter-name>sessionAuthenticationFilter</filter-name>
+		<filter-class>struts.login.SessionAuthenticationFilter</filter-class>
+	</filter>
+
+	<filter-mapping>
+		<filter-name>sessionAuthenticationFilter</filter-name>
+		<url-pattern>*.do</url-pattern>
+	</filter-mapping>
+
+	<filter-mapping>
+		<filter-name>sessionAuthenticationFilter</filter-name>
+		<url-pattern>/jsp/*</url-pattern>
+	</filter-mapping>
 	
 	<!-- Action Servlet Configuration -->
 	<servlet>

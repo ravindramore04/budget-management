@@ -130,7 +130,7 @@ window.onload = function(){
                                     if(row != null){
                         %>
                         <tr>
-                            <td><%=escapeHtml(row.get("RequisitionId"))%></td>
+                            <td><%=((currentPage - 1) * 20) + index + 1%></td>
                             <td><%=escapeHtml(row.get("Dt"))%></td>
                             <td><%=escapeHtml(row.get("budget_head_name"))%></td>
                             <td align="right"><%=escapeHtml(row.get("dblRequestedAmount"))%></td>

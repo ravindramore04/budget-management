@@ -29,14 +29,10 @@ public class LogoutHandler extends org.apache.struts.action.Action
 	{
             HttpSession session = request.getSession(true);
             try{
-                    HashMap hmFinal = new HashMap();
-					hmFinal.put("lvl",null);
-					hmFinal.put("UId",null);
-					hmFinal.put("UNm",null);
-					hmFinal.put("comp",null);
-					hmFinal.put("addr",null);
-
-                    session.setAttribute("user",hmFinal);
+                    session.removeAttribute("USER_OBJECT");
+                    session.removeAttribute("user");
+                    session.removeAttribute("financeYear");
+                    session.invalidate();
                     FORWARD_final = Success;
             }catch(Exception e){
                 e.printStackTrace();
